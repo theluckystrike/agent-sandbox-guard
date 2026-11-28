@@ -1,0 +1,62 @@
+[
+	{
+		"feature": "sandbox-policy-modal",
+		"caption": "The Sandbox folder policies modal displays Private, Read-only, and Agent-writable folder rules with inheritance badges and one-click Sync ignore files.",
+		"note": "Sandbox Overview.md",
+		"zoom": 0.95,
+		"eval": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); 'ok'",
+		"commands": ["agent-sandbox-guard:open-sandbox-policy"],
+		"after": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); 'ok'"
+	},
+	{
+		"feature": "audit-log-pro",
+		"caption": "Pro External write audit log lists unexpected modifications in protected folders with severity badges, cached snapshot counts, and Markdown or JSON compliance exports.",
+		"note": "Sandbox Overview.md",
+		"zoom": 0.95,
+		"eval": "const p = app.plugins.plugins['agent-sandbox-guard']; p?.closeActiveModal(); p?.openAuditLogModal(); 'ok'",
+		"wait": 600,
+		"after": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); 'ok'"
+	},
+	{
+		"feature": "what-pro-demos",
+		"caption": "The interactive What pro adds modal previews external-write violation alerts, per-agent ignore profile templates, and compliance report exports.",
+		"note": "Sandbox Overview.md",
+		"zoom": 0.95,
+		"eval": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); 'ok'",
+		"commands": ["agent-sandbox-guard:open-what-pro"],
+		"after": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); 'ok'"
+	},
+	{
+		"feature": "settings-panel",
+		"caption": "Settings lets you configure the default vault policy, auto-sync managed ignore files, enable Pro external-write monitoring and Windsurf profiles, and manage Pro.",
+		"zoom": 0.95,
+		"eval": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); app.setting.open(); app.setting.openTabById('agent-sandbox-guard'); 'ok'",
+		"after": "app.setting.close(); 'ok'",
+		"commands": []
+	},
+	{
+		"feature": "walkthrough",
+		"caption": "Open Sandbox folder policies, review three-tier folder boundaries, and preview Pro external-write monitoring and compliance reports.",
+		"frames": [
+			{
+				"note": "Sandbox Overview.md",
+				"zoom": 0.95,
+				"eval": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); 'ok'",
+				"hold": 1400
+			},
+			{
+				"note": "Sandbox Overview.md",
+				"zoom": 0.95,
+				"commands": ["agent-sandbox-guard:open-sandbox-policy"],
+				"hold": 2000
+			},
+			{
+				"note": "Sandbox Overview.md",
+				"zoom": 0.95,
+				"eval": "app.plugins.plugins['agent-sandbox-guard']?.closeActiveModal(); 'ok'",
+				"commands": ["agent-sandbox-guard:open-what-pro"],
+				"hold": 1800
+			}
+		]
+	}
+]
