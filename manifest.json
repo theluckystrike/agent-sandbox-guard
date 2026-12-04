@@ -1,11 +1,11 @@
 {
-	"id": "agent-sandbox-guard",
-	"name": "Agent Sandbox Guard",
-	"version": "1.0.0",
-	"minAppVersion": "1.13.4",
-	"description": "Assign folder access policies for AI agents, generate ignore files, audit external writes, and roll back unauthorized edits.",
-	"author": "Michael Lip",
-	"authorUrl": "https://github.com/theluckystrike",
-	"fundingUrl": "https://github.com/sponsors/theluckystrike",
-	"isDesktopOnly": false
+  "id": "agent-sandbox-guard",
+  "name": "Agent Sandbox Guard",
+  "version": "1.0.1",
+  "minAppVersion": "1.13.4",
+  "description": "Assign folder access policies for AI agents, generate ignore files, audit external writes, and roll back unauthorized edits.",
+  "author": "Michael Lip",
+  "authorUrl": "https://github.com/theluckystrike",
+  "fundingUrl": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565",
+  "isDesktopOnly": false
 }

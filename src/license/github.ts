@@ -1,3 +1,8 @@
+
+export const TIER2_CUTOFF_MS = Date.parse('2026-12-04T00:00:00Z');
+export const PRO_SPONSOR_CHECKOUT_URL_V2 = 'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565';
+export const PRO_MONTHLY_CHECKOUT_URL_V2 = 'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring';
+
 // GitHub Sponsors as the Pro check, host-free (fetch is injected as HttpClient).
 //  - Sign in: OAuth device flow. POST https://github.com/login/device/code, then poll
 //    POST https://github.com/login/oauth/access_token. GitHub answers 200 with an "error" field
@@ -82,12 +87,12 @@ export function isWellFormedToken(token: string): boolean {
 export const COPY_TAG = 'all';
 
 /**
- * The NoteMods one-time tier: $15 once, lifetime Pro (tier_id 666162 of theluckystrike). The tier id is the last
+ * The NoteMods one-time tier: $29 once, lifetime Pro (tier_id 690565 of theluckystrike). The tier id is the last
  * 4 bytes of the GraphQL SponsorsTier node id ST_kwDOAwq1PM4ACioy, checked 2026-11-13 (s1113a lanes/L1/tiers-decoded.tsv).
  * The profile URL shows 10 one-time tiers and 9 of them are not NoteMods (s1112a lanes/F1/funnel.md), so the Sponsor
  * button opens this tier directly, in the same form as the notemods.com /pro/ links.
  */
-export const ONE_TIME_TIER = { login: 'theluckystrike', tierId: 666162, usd: 15 } as const;
+export const ONE_TIME_TIER = { login: 'theluckystrike', tierId: 690565, usd: 29 } as const;
 
 /**
  * The Sponsor URL. With cfg.source it adds metadata_source, which GitHub puts in the metadata column of the
@@ -97,7 +102,7 @@ export const ONE_TIME_TIER = { login: 'theluckystrike', tierId: 666162, usd: 15 
  * When a one-time sponsorship unlocks Pro (cfg.oneTimeUsd > 0) it adds frequency=one-time. Without it GitHub opens the
  * monthly tab, and the one-time tiers stay behind a toggle (checked live 2026-10-30).
  * When the seller is ONE_TIME_TIER.login and the tier price meets cfg.oneTimeUsd, the URL opens that tier:
- * https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=<source>.
+ * https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=<source>.
  * Logged out, GitHub sends it to github.com/login with return_to that keeps every parameter (checked live 2026-11-13).
  * Another seller, or a one-time price above the tier, keeps the profile URL with frequency=one-time.
  */
